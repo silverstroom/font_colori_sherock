@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Sherock — Sistema tipografico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F7F7FA;
+    color: #1A1A2E;
+    line-height: 1.55;
+    padding: 40px 20px;
+  }
+  .container { max-width: 1280px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #FE00AA 0%, #6306C3 100%);
+    color: #fff;
+    padding: 50px 40px;
+    border-radius: 16px;
+    margin-bottom: 50px;
+    box-shadow: 0 10px 40px rgba(99, 6, 195, 0.2);
+  }
+  .header h1 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+    letter-spacing: -0.8px;
+  }
+  .header p { font-size: 1.1rem; opacity: 0.95; max-width: 800px; }
+
+  .section { margin-bottom: 50px; }
+  .section-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #6306C3;
+    border-bottom: 3px solid #FE00AA;
+    padding-bottom: 10px;
+    margin-bottom: 28px;
+    display: inline-block;
+    letter-spacing: -0.3px;
+  }
+
+  /* Cards font preview */
+  .fonts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 800px) { .fonts-grid { grid-template-columns: 1fr; } }
+
+  .font-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid #ECEAF2;
+  }
+  .font-card-header {
+    padding: 28px 26px;
+    color: #fff;
+  }
+  .fc-1 { background: linear-gradient(135deg, #FE00AA 0%, #B300B4 100%); }
+  .fc-2 { background: linear-gradient(135deg, #6306C3 0%, #1A1A2E 100%); }
+
+  .role-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    font-family: 'Inter', sans-serif;
+  }
+  .font-name {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 2.4rem;
+    letter-spacing: -1px;
+    margin-bottom: 4px;
+  }
+  .font-name-2 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 2.4rem;
+    letter-spacing: -0.8px;
+    margin-bottom: 4px;
+  }
+  .font-source {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+
+  .font-card-body { padding: 26px; }
+
+  .field-block { margin-bottom: 18px; }
+  .field-block:last-child { margin-bottom: 0; }
+  .field-label {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #FE00AA;
+    margin-bottom: 8px;
+  }
+  .field-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.6;
+  }
+  .field-text strong { color: #1A1A2E; font-weight: 600; }
+
+  /* Pesi */
+  .weights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .weight-tag {
+    background: #F7F7FA;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: #555;
+    border: 1px solid #ECEAF2;
+  }
+  .weight-tag strong { color: #6306C3; font-weight: 600; }
+
+  /* ALPHABET DISPLAY */
+  .alphabet-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 32px 26px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid #ECEAF2;
+    margin-top: 18px;
+  }
+  .alphabet-row {
+    border-bottom: 1px solid #F0EEF5;
+    padding: 18px 0;
+  }
+  .alphabet-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .alphabet-row:first-child { padding-top: 0; }
+
+  .ab-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #888;
+    margin-bottom: 6px;
+  }
+  .ab-content { line-height: 1.2; color: #1A1A2E; }
+
+  .manrope-800 { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1.7rem; letter-spacing: -0.3px; }
+  .manrope-700 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1.5rem; letter-spacing: -0.2px; }
+  .manrope-600 { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 1.35rem; }
+  .inter-600 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 1.2rem; }
+  .inter-500 { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 1.1rem; }
+  .inter-400 { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 1rem; line-height: 1.5; }
+
+  /* TABELLA UTILIZZO */
+  .usage-table {
+    width: 100%;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border-collapse: collapse;
+    margin-top: 18px;
+  }
+  .usage-table th, .usage-table td {
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    border-bottom: 1px solid #F0EEF5;
+  }
+  .usage-table thead th {
+    background: linear-gradient(135deg, #6306C3 0%, #FE00AA 100%);
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .usage-table tbody tr:last-child td { border-bottom: none; }
+  .usage-table tbody tr:hover { background: #FAFAFD; }
+  .usage-table td strong { color: #6306C3; }
+
+  /* MOCKUP POST CON FONT APPLICATI */
+  .mockups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+    margin-top: 18px;
+  }
+  .post-mockup {
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 36px 30px;
+    color: #fff;
+    position: relative;
+  }
+  .post-promo { background: linear-gradient(135deg, #FE00AA 0%, #C4008A 100%); }
+  .post-brand { background: linear-gradient(160deg, #6306C3 0%, #3D0080 100%); }
+  .post-edu { background: #F5F1EB; color: #1A1A2E; }
+  .post-biz { background: #1A1A2E; }
+
+  .post-eyebrow {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    margin-bottom: 18px;
+    opacity: 0.9;
+  }
+  .post-edu .post-eyebrow { color: #6306C3; opacity: 1; }
+
+  .post-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 1.85rem;
+    line-height: 1.12;
+    letter-spacing: -0.6px;
+    margin-bottom: 14px;
+  }
+
+  .post-desc {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    opacity: 0.95;
+  }
+
+  .post-cta {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    background: #fff;
+    color: #1A1A2E;
+    padding: 9px 18px;
+    border-radius: 30px;
+    align-self: flex-start;
+    letter-spacing: 0.3px;
+  }
+  .post-promo .post-cta { color: #FE00AA; }
+  .post-brand .post-cta { color: #6306C3; }
+  .post-edu .post-cta { background: #6306C3; color: #fff; }
+
+  .post-logo {
+    position: absolute;
+    bottom: 18px;
+    right: 22px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    opacity: 0.75;
+  }
+  .post-edu .post-logo { color: #6306C3; opacity: 1; }
+
+  .footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #ECEAF2;
+    text-align: center;
+    color: #888;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+  }
+  .footer strong { color: #6306C3; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <h1>Sistema tipografico Sherock</h1>
+    <p>Coppia tipografica ufficiale per la comunicazione social e digitale: titoli ad alto impatto in Manrope, testi e descrizioni in Inter. Entrambi disponibili gratuitamente su Canva e Google Fonts.</p>
+  </header>
+
+  <!-- FONT CARDS -->
+  <section class="section">
+    <h2 class="section-title">Coppia tipografica ufficiale</h2>
+
+    <div class="fonts-grid">
+
+      <!-- MANROPE -->
+      <div class="font-card">
+        <div class="font-card-header fc-1">
+          <span class="role-badge">Titoli · Headline · CTA</span>
+          <div class="font-name">Manrope</div>
+          <div class="font-source">Google Fonts · disponibile su Canva</div>
+        </div>
+        <div class="font-card-body">
+          <div class="field-block">
+            <div class="field-label">Quando si usa:</div>
+            <div class="field-text">Tutti i <strong>titoli principali</strong> di post e Reel cover, <strong>occhielli</strong> di rubrica, <strong>etichette categoria</strong>, <strong>CTA</strong>, headline di slide e hero del sito.</div>
+          </div>
+          <div class="field-block">
+            <div class="field-label">Perché funziona per Sherock:</div>
+            <div class="field-text">Sans-serif geometrico moderno con terminali leggermente arrotondati: si abbina perfettamente al wordmark <strong>"sherock"</strong> in lowercase del logo. Trasmette il bilanciamento <strong>"umano + tecnologico"</strong> della rete.</div>
+          </div>
+          <div class="field-block">
+            <div class="field-label">Pesi consigliati:</div>
+            <div class="weights">
+              <span class="weight-tag"><strong>800</strong> ExtraBold</span>
+              <span class="weight-tag"><strong>700</strong> Bold</span>
+              <span class="weight-tag"><strong>600</strong> SemiBold</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTER -->
+      <div class="font-card">
+        <div class="font-card-header fc-2">
+          <span class="role-badge">Corpo · Descrizioni · Caroselli</span>
+          <div class="font-name-2">Inter</div>
+          <div class="font-source">Google Fonts · disponibile su Canva</div>
+        </div>
+        <div class="font-card-body">
+          <div class="field-block">
+            <div class="field-label">Quando si usa:</div>
+            <div class="field-text"><strong>Testi descrittivi</strong>, <strong>paragrafi</strong> nei caroselli, <strong>didascalie</strong>, parole chiave evidenziate, copy del sito, email marketing.</div>
+          </div>
+          <div class="field-block">
+            <div class="field-label">Perché funziona per Sherock:</div>
+            <div class="field-text">Progettato specificamente per <strong>UI digitale e lettura su mobile</strong>: il 95% dei post Sherock verrà visto da smartphone. Più neutro di Manrope, lascia spazio al titolo senza competere visivamente.</div>
+          </div>
+          <div class="field-block">
+            <div class="field-label">Pesi consigliati:</div>
+            <div class="weights">
+              <span class="weight-tag"><strong>600</strong> SemiBold</span>
+              <span class="weight-tag"><strong>500</strong> Medium</span>
+              <span class="weight-tag"><strong>400</strong> Regular</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ESEMPI ALFABETO + PESI -->
+  <section class="section">
+    <h2 class="section-title">Anteprima dei pesi tipografici</h2>
+
+    <div class="alphabet-card">
+      <div class="alphabet-row">
+        <div class="ab-label">Manrope ExtraBold 800 — Headline principale</div>
+        <div class="ab-content manrope-800">Energia chiara, vicino a te.</div>
+      </div>
+      <div class="alphabet-row">
+        <div class="ab-label">Manrope Bold 700 — Sottotitolo</div>
+        <div class="ab-content manrope-700">Una rete che mette le persone prima dei numeri</div>
+      </div>
+      <div class="alphabet-row">
+        <div class="ab-label">Manrope SemiBold 600 — CTA / Etichette</div>
+        <div class="ab-content manrope-600">SCOPRI DI PIÙ →</div>
+      </div>
+      <div class="alphabet-row">
+        <div class="ab-label">Inter SemiBold 600 — Parole chiave</div>
+        <div class="ab-content inter-600">Consulenza, fibra, fotovoltaico, mobilità elettrica.</div>
+      </div>
+      <div class="alphabet-row">
+        <div class="ab-label">Inter Medium 500 — Sottocopy</div>
+        <div class="ab-content inter-500">Il tuo consulente dedicato, prima e dopo il contratto.</div>
+      </div>
+      <div class="alphabet-row">
+        <div class="ab-label">Inter Regular 400 — Corpo del testo</div>
+        <div class="ab-content inter-400">Da Sherock un consulente dedicato segue la tua attivazione, ti spiega la bolletta voce per voce e resta a tua disposizione anche dopo il contratto. Vieni a trovarci nello Spazio Enel Partner più vicino a te.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABELLA SCHEMA UTILIZZO -->
+  <section class="section">
+    <h2 class="section-title">Schema di utilizzo combinato</h2>
+
+    <table class="usage-table">
+      <thead>
+        <tr>
+          <th>Elemento</th>
+          <th>Font</th>
+          <th>Peso</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Titolo principale post</strong></td>
+          <td>Manrope</td>
+          <td>ExtraBold 800</td>
+          <td>Lowercase per coerenza con logo, letter-spacing −0.5px</td>
+        </tr>
+        <tr>
+          <td><strong>Sottotitolo / Occhiello</strong></td>
+          <td>Manrope</td>
+          <td>SemiBold 600</td>
+          <td>Maiuscolo per categoria post, letter-spacing 2px</td>
+        </tr>
+        <tr>
+          <td><strong>Corpo del testo</strong></td>
+          <td>Inter</td>
+          <td>Regular 400</td>
+          <td>Interlinea 1.5, ottimizzato per lettura mobile</td>
+        </tr>
+        <tr>
+          <td><strong>Parole chiave evidenziate</strong></td>
+          <td>Inter</td>
+          <td>SemiBold 600</td>
+          <td>Per ritmo del paragrafo senza eccesso di bold</td>
+        </tr>
+        <tr>
+          <td><strong>CTA / Pulsanti</strong></td>
+          <td>Manrope</td>
+          <td>Bold 700</td>
+          <td>Letter-spacing 0.5px, sempre con freccia "→"</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- MOCKUP POST -->
+  <section class="section">
+    <h2 class="section-title">Anteprima font applicati ai post</h2>
+
+    <div class="mockups-grid">
+
+      <div class="post-mockup post-promo">
+        <div class="post-eyebrow">Promo · Offerta luce</div>
+        <div class="post-title">Blocca il prezzo della luce. Oggi.</div>
+        <div class="post-desc">Tariffe trasparenti per la tua casa, con un consulente dedicato che ti segue prima e dopo il contratto.</div>
+        <div class="post-cta">Scopri di più →</div>
+        <div class="post-logo">SHEROCK</div>
+      </div>
+
+      <div class="post-mockup post-brand">
+        <div class="post-eyebrow">Recruiting · Valori</div>
+        <div class="post-title">Una rete che ti forma e ti fa crescere.</div>
+        <div class="post-desc">Formazione gratuita, tutor reali, strumenti digitali evoluti. Entra nel team Sherock.</div>
+        <div class="post-cta">Candidati →</div>
+        <div class="post-logo">SHEROCK</div>
+      </div>
+
+      <div class="post-mockup post-edu">
+        <div class="post-eyebrow">Educational · FAQ</div>
+        <div class="post-title">Cos'è davvero il PUN che paghi in bolletta?</div>
+        <div class="post-desc">Te lo spieghiamo in 30 secondi, senza tecnicismi. La voce più importante della tua bolletta luce.</div>
+        <div class="post-cta">Scopri →</div>
+        <div class="post-logo">SHEROCK</div>
+      </div>
+
+      <div class="post-mockup post-biz">
+        <div class="post-eyebrow">Business · Casi reali</div>
+        <div class="post-title">Energia per la tua attività, senza pensieri.</div>
+        <div class="post-desc">Consulenza dedicata alle PMI: bollette ottimizzate, fibra business e fotovoltaico.</div>
+        <div class="post-cta">Parla con noi →</div>
+        <div class="post-logo">SHEROCK</div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>Sherock SRL</strong> — Sistema tipografico ufficiale · Documento operativo PagineSì
+  </footer>
+
+</div>
+</body>
+</html>
